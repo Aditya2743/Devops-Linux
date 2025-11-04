@@ -1,0 +1,161 @@
+User management in Linux refers to the process of creating, modifying, and managing user accounts and groups on a Linux system.
+It’s an essential part of system administration and security, ensuring that users have the right level of access to files, commands, and system resources.
+🧩 1. Understanding Users and Groups
+👤 Users
+A user is an account that allows someone (or a process) to log into and use the Linux system.
+
+Each user has:
+
+A username
+
+A User ID (UID) – unique number assigned to each user
+
+A home directory (e.g., /home/alice)
+
+A default shell (e.g., /bin/bash)
+
+A password (stored securely in /etc/shadow)
+
+👥 Groups
+
+A group is a collection of users that share permissions to files or resources.
+
+Each user belongs to:
+
+Primary group (defined in /etc/passwd)
+
+Secondary groups (listed in /etc/group)
+
+🧱 2. Important Files for User Management
+File	Description
+/etc/passwd	Contains basic user account info (username, UID, home dir, shell)
+/etc/shadow	Stores encrypted passwords and password policies
+/etc/group	Defines groups and their members
+/etc/sudoers	Configures who can run commands as root (via sudo)
+⚙️ 3. User Management Commands
+➕ Create a New User
+sudo adduser username
+
+
+or
+
+sudo useradd -m username
+
+
+-m → creates a home directory
+
+-s → specifies a shell (e.g., /bin/bash)
+
+You can then set the password:
+
+sudo passwd username
+
+🧾 View User Information
+id username
+
+
+Displays UID, GID, and group memberships.
+
+whoami
+
+
+Shows your current username.
+
+cat /etc/passwd | grep username
+
+
+Displays user entry from the passwd file.
+
+✏️ Modify a User
+sudo usermod -aG groupname username
+
+
+Adds user to a group (append mode).
+
+Other useful options:
+
+-l newname → change username
+
+-d /new/home → change home directory
+
+-s /bin/zsh → change login shell
+
+❌ Delete a User
+sudo deluser username
+
+
+or
+
+sudo userdel username
+
+
+To remove their home directory too:
+
+sudo userdel -r username
+
+🧰 4. Group Management Commands
+➕ Create a Group
+sudo groupadd groupname
+
+✏️ Add User to Group
+sudo usermod -aG groupname username
+
+❌ Delete a Group
+sudo groupdel groupname
+
+👀 Show Group Info
+getent group groupname
+
+🔒 5. Managing Permissions
+
+Linux uses file permissions (read, write, execute) to control access:
+
+ls -l
+
+
+Example output:
+
+-rw-r--r-- 1 alice staff 1200 Nov 4 10:00 notes.txt
+
+
+Breakdown:
+
+Owner: alice
+
+Group: staff
+
+Permissions:
+
+rw- → owner can read/write
+
+r-- → group can read
+
+r-- → others can read
+
+Change ownership or permissions:
+
+sudo chown username:groupname file.txt
+sudo chmod 750 file.txt
+
+🧠 6. Sudo (Superuser) Access
+
+The sudo command lets permitted users run administrative (root-level) tasks.
+
+Add user to sudoers group:
+
+sudo usermod -aG sudo username
+
+
+Or edit the sudoers file (safely):
+
+sudo visudo
+
+📋 7. Common User Management Tasks Summary
+Task	Command Example
+Create user	sudo adduser bob
+Delete user	sudo userdel -r bob
+Add to group	sudo usermod -aG developers bob
+Change password	sudo passwd bob
+View groups	groups bob
+List all users	cat /etc/passwd
+List all groups	cat /etc/group
